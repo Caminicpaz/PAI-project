@@ -1,0 +1,110 @@
+{
+  "dataset": "UCI Dermatology",
+  "records": 366,
+  "trainingRecords": 292,
+  "testRecords": 74,
+  "randomSeed": 42,
+  "split": "stratified 80/20",
+  "crossValidation": {
+    "method": "Repeated Stratified 5-Fold",
+    "folds": 5,
+    "repeats": 10
+  },
+  "preprocessing": "median imputation and standardization within each pipeline",
+  "predictors": {
+    "clinical": 12,
+    "combined": 34
+  },
+  "logisticRegression": {
+    "type": "multinomial",
+    "regularization": "L2",
+    "C": 1,
+    "solver": "lbfgs",
+    "maxIter": 5000
+  },
+  "classes": [
+    {"id": 1, "name": "Psoriasis"},
+    {"id": 2, "name": "Seborrheic dermatitis"},
+    {"id": 3, "name": "Lichen planus"},
+    {"id": 4, "name": "Pityriasis rosea"},
+    {"id": 5, "name": "Chronic dermatitis"},
+    {"id": 6, "name": "Pityriasis rubra pilaris"}
+  ],
+  "models": [
+    {
+      "id": "baseline",
+      "name": "Majority-class baseline",
+      "description": "Predicts class 1 for every test record.",
+      "log10LikelihoodNote": "Probabilities of zero were clipped to 1e-15 for numerical reporting."
+    },
+    {
+      "id": "clinical",
+      "name": "Clinical multinomial logistic regression",
+      "predictors": 12
+    },
+    {
+      "id": "combined",
+      "name": "Combined multinomial logistic regression",
+      "predictors": 34
+    }
+  ],
+  "crossValidationResults": {
+    "baseline": {
+      "accuracy": {"mean": 0.3047925, "sd": 0.0063641},
+      "macroF1": {"mean": 0.0778589, "sd": 0.0012522},
+      "balancedAccuracy": {"mean": 0.1666667, "sd": 0},
+      "averageLog10Likelihood": {"mean": -10.4281122, "sd": 0.0954622}
+    },
+    "clinical": {
+      "accuracy": {"mean": 0.8745996, "sd": 0.0338312},
+      "macroF1": {"mean": 0.8695357, "sd": 0.0347869},
+      "balancedAccuracy": {"mean": 0.8708362, "sd": 0.0351144},
+      "averageLog10Likelihood": {"mean": -0.1442808, "sd": 0.0303303}
+    },
+    "combined": {
+      "accuracy": {"mean": 0.9760257, "sd": 0.0172954},
+      "macroF1": {"mean": 0.9724286, "sd": 0.0204845},
+      "balancedAccuracy": {"mean": 0.9719775, "sd": 0.0208413},
+      "averageLog10Likelihood": {"mean": -0.0326765, "sd": 0.0105451}
+    }
+  },
+  "testResults": {
+    "baseline": {
+      "accuracy": 0.3108108,
+      "macroF1": 0.0790378,
+      "balancedAccuracy": 0.1666667,
+      "averageLog10Likelihood": -10.3378378
+    },
+    "clinical": {
+      "accuracy": 0.8108108,
+      "macroF1": 0.8058573,
+      "balancedAccuracy": 0.8060386,
+      "averageLog10Likelihood": -0.2081266
+    },
+    "combined": {
+      "accuracy": 0.9594595,
+      "macroF1": 0.9573622,
+      "balancedAccuracy": 0.9611111,
+      "averageLog10Likelihood": -0.0398224
+    }
+  },
+  "testConfusionMatrices": {
+    "classOrder": [1, 2, 3, 4, 5, 6],
+    "clinical": [
+      [20, 3, 0, 0, 0, 0],
+      [0, 10, 0, 1, 1, 0],
+      [0, 1, 14, 0, 0, 0],
+      [0, 2, 0, 8, 0, 0],
+      [0, 5, 0, 1, 4, 0],
+      [0, 0, 0, 0, 0, 4]
+    ],
+    "combined": [
+      [23, 0, 0, 0, 0, 0],
+      [0, 10, 0, 2, 0, 0],
+      [0, 0, 14, 1, 0, 0],
+      [0, 0, 0, 10, 0, 0],
+      [0, 0, 0, 0, 10, 0],
+      [0, 0, 0, 0, 0, 4]
+    ]
+  }
+}
